@@ -3,6 +3,7 @@
   "name": "fedpoll",
   "main": "api/index.js",
   "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "poll.maka.nagoya", "custom_domain": true }],
   "observability": { "enabled": true },
   "assets": {
     "directory": "./web",

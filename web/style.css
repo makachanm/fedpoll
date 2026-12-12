@@ -1,23 +1,29 @@
 :root {
   color-scheme: light dark;
-  --fg: #202124;
-  --muted: #5f6368;
+  --fg: #18181b;
+  --muted: #71717a;
   --bg: #ffffff;
-  --surface: #f8f9fa;
-  --border: #dfe1e5;
-  --accent: #1a73e8;
-  --shadow: 0 1px 6px rgb(32 33 36 / 0.28);
+  --card: #ffffff;
+  --border: #e4e4e7;
+  --input: #f4f4f5;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --ring: rgb(37 99 235 / 0.25);
+  --error: #dc2626;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fg: #e8eaed;
-    --muted: #9aa0a6;
-    --bg: #202124;
-    --surface: #303134;
-    --border: #5f6368;
-    --accent: #8ab4f8;
-    --shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --bg: #111113;
+    --card: #18181b;
+    --border: #2e2e33;
+    --input: #1c1c20;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --ring: rgb(59 130 246 / 0.35);
+    --error: #f87171;
   }
 }
 
@@ -26,94 +32,107 @@
 }
 
 body {
-  display: flex;
-  flex-direction: column;
   margin: 0;
   min-height: 100vh;
+  display: grid;
+  place-items: center;
   background: var(--bg);
   color: var(--fg);
   font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.5;
 }
 
 main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 22vh 1rem 2rem;
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem 1rem;
 }
 
 h1 {
-  margin: 0 0 1.75rem;
-  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+  font-size: 2.75rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--accent);
 }
 
-#form {
-  width: 100%;
-  max-width: 584px;
+h1 img {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
-.search {
-  width: 100%;
-  height: 48px;
-  padding: 0 1.25rem;
-  font: inherit;
-  color: inherit;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  outline: none;
-}
-
-.search:hover,
-.search:focus {
-  border-color: transparent;
-  box-shadow: var(--shadow);
-}
-
-.options {
+.field {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.row {
+  display: flex;
   gap: 1rem;
-  color: var(--muted);
-  font-size: 0.9rem;
 }
 
-.options select,
-.options input {
+.grow {
+  flex: 1;
+}
+
+label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  height: 3.5rem;
+  padding: 0 1rem;
   font: inherit;
-  color: var(--fg);
-  background: var(--bg);
+  font-size: 1.15rem;
+  color: inherit;
+  background: var(--input);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.35rem 0.5rem;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.options input {
-  width: 4.5rem;
+#max_number {
+  width: 7rem;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
 }
 
 button {
+  height: 3.5rem;
   font: inherit;
-  font-size: 0.9rem;
-  color: var(--fg);
-  background: var(--surface);
-  border: 1px solid var(--surface);
-  border-radius: 6px;
-  padding: 0.6rem 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 12px;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 button:hover {
-  border-color: var(--border);
-  box-shadow: 0 1px 1px rgb(0 0 0 / 0.1);
+  background: var(--accent-hover);
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
 }
 
 button:disabled {
@@ -122,16 +141,23 @@ button:disabled {
 }
 
 #status {
-  min-height: 1.5em;
+  margin: 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 1rem;
+}
+
+#status.error {
+  color: var(--error);
+}
+
+#status:empty {
+  display: none;
 }
 
 footer {
-  padding: 1.25rem;
-  text-align: center;
+  margin-top: 2.5rem;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
 }
 
 footer a {
@@ -143,10 +169,10 @@ dialog {
   padding: 2rem 1.5rem 1.5rem;
   text-align: center;
   color: var(--fg);
-  background: var(--bg);
-  border: 0;
-  border-radius: 20px;
-  box-shadow: 0 12px 40px rgb(0 0 0 / 0.3);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.3);
 }
 
 dialog[open] {
@@ -154,7 +180,12 @@ dialog[open] {
 }
 
 dialog::backdrop {
-  background: rgb(0 0 0 / 0.4);
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(3px);
+}
+
+dialog form button {
+  width: 100%;
 }
 
 .party {
@@ -183,10 +214,13 @@ dialog h2 {
 }
 
 #winners li {
-  padding: 0.4rem 0;
-  font-size: 1.1rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.4rem;
   font-weight: 600;
   word-break: break-all;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
 @keyframes shake {

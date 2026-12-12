@@ -10,6 +10,7 @@ form.addEventListener("submit", async (e) => {
   const button = form.querySelector("button");
 
   button.disabled = true;
+  status.classList.remove("error");
   status.textContent = "참여자를 불러오는 중";
 
   try {
@@ -40,6 +41,7 @@ form.addEventListener("submit", async (e) => {
     popup.showModal();
   } catch (err) {
     status.textContent = err.message;
+    status.classList.add("error");
   } finally {
     button.disabled = false;
   }

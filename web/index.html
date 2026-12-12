@@ -4,32 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>연합 추첨기</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <main>
-    <h1>연합 추첨기</h1>
+    <h1><img src="/favicon.svg" alt="">연합 추첨기</h1>
 
-    <form id="form">
-      <input class="search" name="url" type="url" required placeholder="게시물 주소를 붙여넣으세요" autocomplete="off">
-      <div class="options">
-        <select name="poll_type">
-          <option value="renote">부스트, 리노트</option>
-          <option value="reaction">좋아요, 리액션</option>
-          <option value="both">둘 다</option>
-        </select>
-        <label><input name="max_number" type="number" min="1" value="1" required> 명</label>
+    <form id="form" class="card">
+      <div class="field">
+        <label for="url">게시물 주소</label>
+        <input id="url" name="url" type="url" required placeholder="https://misskey.io/notes/..." autocomplete="off">
       </div>
+
+      <div class="row">
+        <div class="field grow">
+          <label for="poll_type">추첨 대상</label>
+          <select id="poll_type" name="poll_type">
+            <option value="renote">부스트, 리노트</option>
+            <option value="reaction">좋아요, 리액션</option>
+            <option value="both">둘 다</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="max_number">인원</label>
+          <input id="max_number" name="max_number" type="number" min="1" value="1" required>
+        </div>
+      </div>
+
       <button>추첨하기</button>
+      <p id="status"></p>
     </form>
 
-    <p id="status"></p>
+    <footer>
+      copyleft <a href="https://github.com/makachanm/fedpoll">github.com/makachanm/fedpoll</a>
+    </footer>
   </main>
-
-  <footer>
-    copyleft <a href="https://github.com/makachanm/fedpoll">github.com/makachanm/fedpoll</a>
-  </footer>
 
   <dialog id="popup">
     <div class="party">🎉</div>
