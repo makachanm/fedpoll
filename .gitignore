@@ -1,5 +1,5 @@
+/node_modules
 /.wrangler
-*.sqlite3
-*.sqlite
-test.js
-*.test.js
+.dev.vars*
+*.log
+.DS_Store

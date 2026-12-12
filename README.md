@@ -1,2 +1,8 @@
-# mk-poll
-fediverse polling tool - unfinished. no plan to complete.
+# fedpoll
+fediverse polling tool for mastodon and misskey. runs on cloudflare workers.
+
+```sh
+npm install
+npm run dev
+npm run deploy
+```

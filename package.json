@@ -1,0 +1,16 @@
+{
+  "name": "fedpoll",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "itty-router": "^5.0.24"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

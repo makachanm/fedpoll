@@ -1,3 +1,42 @@
 <!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>연합 추첨기</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>연합 추첨기</h1>
 
+    <form id="form">
+      <input class="search" name="url" type="url" required placeholder="게시물 주소를 붙여넣으세요" autocomplete="off">
+      <div class="options">
+        <select name="poll_type">
+          <option value="renote">부스트, 리노트</option>
+          <option value="reaction">좋아요, 리액션</option>
+          <option value="both">둘 다</option>
+        </select>
+        <label><input name="max_number" type="number" min="1" value="1" required> 명</label>
+      </div>
+      <button>추첨하기</button>
+    </form>
+
+    <p id="status"></p>
+  </main>
+
+  <footer>
+    copyleft <a href="https://github.com/makachanm/fedpoll">github.com/makachanm/fedpoll</a>
+  </footer>
+
+  <dialog id="popup">
+    <div class="party">🎉</div>
+    <h2>당첨을 축하합니다</h2>
+    <p id="count"></p>
+    <ul id="winners"></ul>
+    <form method="dialog"><button>닫기</button></form>
+  </dialog>
+</body>
 </html>

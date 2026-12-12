@@ -1,18 +1,11 @@
-import { Router } from "itty-router"
+import { AutoRouter, error } from "itty-router";
+import { doPoll } from "./poll";
 
-import poll from './module/poll'
-import history from './module/history'
+const router = AutoRouter({
+  base: "/apiv1",
+  catch: (err) => error(err.status ?? 500, { error: err.message ?? "internal error" }),
+});
 
-const app = Router({ base: "/apiv1"})
+router.post("/poll", doPoll);
 
-app.post('/poll', async (req) => {
-   return await poll(req)
-})
-
-app.get('/history', async (req) => {
-  return await history(req)
-})
-
-export default {
-  fetch: app.handle
-}
+export default router;
